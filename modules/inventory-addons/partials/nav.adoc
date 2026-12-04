@@ -1,0 +1,31 @@
+**** xref:inventory-addons:index.adoc[Overview]
+**** xref:inventory-addons:before-you-start.adoc[Before You Start]
+**** xref:inventory-addons:register-item.adoc[Registering an item]
+**** Weapons
+***** xref:inventory-addons:primary-weapons.adoc[Primary Weapons]
+***** xref:inventory-addons:secondary-weapons.adoc[Secondary Weapons]
+***** xref:inventory-addons:overkill-weapons.adoc[Overkill Weapons]
+***** xref:inventory-addons:weapon-attachments.adoc[Weapon Attachments]
+**** Heister & Outfit
+***** xref:inventory-addons:heisters.adoc[Heisters]
+***** xref:inventory-addons:masks.adoc[Masks]
+***** xref:inventory-addons:suits.adoc[Suits]
+***** xref:inventory-addons:gloves.adoc[Gloves]
+***** xref:inventory-addons:skill-category.adoc[Skill Category]
+**** Gear
+***** xref:inventory-addons:armor.adoc[Armor]
+***** xref:inventory-addons:throwables.adoc[Throwables]
+***** xref:inventory-addons:tools.adoc[Tools]
+***** xref:inventory-addons:deployables.adoc[Deployables]
+**** Cosmetics
+***** xref:inventory-addons:spray-cans.adoc[Spray Cans]
+***** xref:inventory-addons:emotes.adoc[Emotes]
+***** xref:inventory-addons:weapon-skins.adoc[Weapon Skins]
+***** xref:inventory-addons:weapon-patterns.adoc[Weapon Patterns]
+***** xref:inventory-addons:weapon-charms.adoc[Weapon Charms]
+***** xref:inventory-addons:weapon-stickers.adoc[Weapon Stickers]
+***** xref:inventory-addons:mask-patterns.adoc[Mask Patterns]
+**** Heists
+***** xref:inventory-addons:risk.adoc[Risk]
+***** xref:inventory-addons:favors.adoc[Favors]
+

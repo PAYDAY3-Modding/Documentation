@@ -1,0 +1,44 @@
+= Weapon Attachments
+
+[NOTE]
+====
+This page is scaffolded for the next documentation pass.
+====
+
+== At a glance
+
+[cols="1,2"]
+|===
+| PDML `Type` | `3 WeaponMod`
+| Data asset class | `PDMLWeaponPartDataAsset`
+| CrimeFactory template | `AddonWeaponMod`
+|===
+
+Read xref:before-you-start.adoc[Before you start] first to understand the basics of addon items and how they work.
+
+== What you need
+
+* A data asset of the class above, with its own unique SKU.
+* An entry in your mod's ModData asset that points at the data asset. See xref:register-item.adoc[Registering an item].
+
+[IMPORTANT]
+====
+In the recent 3.11 update, SBZ seemed to have removed the need for SKU's on weapon attachements. If you are having issues with your attachement, remove your sku.
+====
+
+[NOTE]
+====
+TODO: Write what fields are important for weapon attachments
+====
+
+== Choosing where the attachment goes
+
+The reasoning behind using the PDML created data asset is to allow for the one data asset to control where each attachement goes. These are controlled by 3 arrays.
+
+[cols="1,3",options="header"]
+|===
+| Field | What it does
+| `Weapons` | The weapon data asset that is used for the `WeaponSlots` property.
+| `WeaponSlots` | The Slot in which your part goes into. I.E. Sight, grip, etc. These slots get attached to all of the weapons put inside of the `Weapons` property.
+| `SharedSlot` | Any weapon that uses this shared list gets the attachment. I.E. If you add it to the `Sight Medium` shared attachements, all of the weapons that use the standard primary weapon sights gets your attachement. Useful for cross weapon attachements.
+|===

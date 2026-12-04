@@ -1,0 +1,53 @@
+= Inventory Items
+
+[IMPORTANT]
+====
+`THIS REQUIRES LATEST COMMIT OF THE FEAT/CUSTOMINVENTORY BRANCH. `
+
+Use the PDML (v0.2.0) from that branch to help test addon items. 
+
+Using mods created on an earlier version than PDML v0.2.0 will cause the game to crash.
+
+Do not create public mods for this version of PDML until it is merged into main, as it will cause others to crash.
+====
+
+This section covers adding new items to the player's inventory, such as weapons, masks, heisters, and cosmetics.
+
+Addon items are registered at runtime by PDML. You create the item's data asset in the modkit, list it in your mod's ModData asset, and PDML adds it to the game's item database, store, and inventory once in-game.
+
+This section assumes you have completed xref:getting-started:index.adoc[Getting Started] and can already forge and load a basic mod with CrimeFactory.
+
+== Pages
+
+* xref:before-you-start.adoc[Before You Start]
+* xref:register-item.adoc[Register an Item]
+
+== Item types
+
+Each item type details what is known, its `CrimeFactory` template, and its data asset class.
+
+[cols="2,2",options="header"]
+|===
+| Item type | Group
+| xref:primary-weapons.adoc[Primary Weapons] | Weapons 
+| xref:secondary-weapons.adoc[Secondary Weapons] | Weapons 
+| xref:overkill-weapons.adoc[Overkill Weapons] | Weapons 
+| xref:weapon-attachments.adoc[Weapon Attachments] | Weapons 
+| xref:heisters.adoc[Heisters] | Heister & Outfit 
+| xref:masks.adoc[Masks] | Heister & Outfit
+| xref:suits.adoc[Suits] | Heister & Outfit 
+| xref:gloves.adoc[Gloves] | Heister & Outfit 
+| xref:armor.adoc[Armor] | Gear
+| xref:throwables.adoc[Throwables] | Gear 
+| xref:tools.adoc[Tools] | Gear 
+| xref:deployables.adoc[Deployables] | Gear 
+| xref:spray-cans.adoc[Spray Cans] | Cosmetics 
+| xref:emotes.adoc[Emotes] | Cosmetics 
+| xref:weapon-skins.adoc[Weapon Skins] | Cosmetics 
+| xref:weapon-patterns.adoc[Weapon Patterns] | Cosmetics 
+| xref:weapon-charms.adoc[Weapon Charms] | Cosmetics 
+| xref:weapon-stickers.adoc[Weapon Stickers] | Cosmetics 
+| xref:mask-patterns.adoc[Mask Patterns] | Cosmetics
+| xref:risk.adoc[Risk] | Heists
+| xref:favors.adoc[Favors] | Heists
+|===

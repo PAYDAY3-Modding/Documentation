@@ -1,0 +1,48 @@
+= Registering an item
+
+Items are listed in your mod's ModData asset, `DA_<ModName>`, in its `Inventory` array.
+
+Each entry has three fields:
+
+[cols="1,3",options="header"]
+|===
+| Field | Description
+| `GUID` | A unique ID for the item. Generate it once and never change it.
+| `Type` | The item type. It must match the class of the data asset. See the table below.
+| `Inventory item` | The item's data asset.
+|===
+
+// TODO: screenshot of a filled-in Inventory array in PDML
+
+One mod can list several items, of different or the same type. Just ensure that each item has a unique `GUID` and `Data Asset`.
+
+== Item types
+
+Use these table to locate the item type from the `Type` Enum.
+
+[cols="1,2,2",options="header"]
+|===
+| `Type` value | Item | Page
+| 0 | Primary weapon | xref:primary-weapons.adoc[Primary Weapons]
+| 1 | Secondary weapon | xref:secondary-weapons.adoc[Secondary Weapons]
+| 2 | Overkill weapon | xref:overkill-weapons.adoc[Overkill Weapons]
+| 3 | Weapon Mod | xref:weapon-attachments.adoc[Weapon Attachments]
+| 4 | Weapon skin | xref:weapon-skins.adoc[Weapon Skins]
+| 5 | Spray can | xref:spray-cans.adoc[Spray Cans]
+| 6 | Weapon charm | xref:weapon-charms.adoc[Weapon Charms]
+| 7 | Weapon sticker | xref:weapon-stickers.adoc[Weapon Stickers]
+| 8 | Weapon pattern | xref:weapon-patterns.adoc[Weapon Patterns]
+| 9 | SuitBase | xref:suits.adoc[Suits]
+| 10 | Gloves | xref:gloves.adoc[Gloves]
+| 11 | MaskMould | xref:masks.adoc[Masks]
+| 12 | Mask pattern | xref:mask-patterns.adoc[Mask Patterns]
+| 13 | PlayerCharacter | xref:heisters.adoc[Heisters]
+| 14 | Placeable | xref:deployables.adoc[Deployables]
+| 15 | Tool | xref:tools.adoc[Tools]
+| 16 | Armor | xref:armor.adoc[Armor]
+| 17 | Throwable | xref:throwables.adoc[Throwables]
+| 18 | PlayerEmote | xref:emotes.adoc[Emotes]
+| 19 | SkillCategory | xref:skill-category.adoc[Skill Category]
+| 20 | Risk | xref:risk.adoc[Risk]
+| 21 | Favor | xref:favors.adoc[Favors]
+|===

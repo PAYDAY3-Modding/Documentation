@@ -1,0 +1,31 @@
+= Masks
+
+[NOTE]
+====
+This page is scaffolded for the next documentation pass.
+====
+
+== At a glance
+
+[cols="1,2"]
+|===
+| PDML `Type` | `11 MaskMould`
+| Data asset class | `USBZMaskMouldData`
+| CrimeFactory template | `AddonMask`
+|===
+
+Read xref:before-you-start.adoc[Before you start] first to understand the basics of addon items and how they work.
+
+== What you need
+
+* A data asset of the class above, with its own unique SKU.
+* An entry in your mod's ModData asset that points at the data asset. See xref:register-item.adoc[Registering an item].
+
+[NOTE]
+====
+TODO: Write what fields are important for masks
+====
+
+== Important Fields
+
+* Materials that are to be modified by patterns & spray cans must be a child of this material: `/Game/MasterMaterial/MM_CustomizablePlayerMask`

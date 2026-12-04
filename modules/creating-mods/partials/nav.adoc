@@ -13,3 +13,5 @@ include::crimefactory:partial$nav.adoc[]
 include::audio-modding:partial$nav.adoc[]
 *** Custom Heists
 include::custom-heists:partial$nav.adoc[]
+*** Inventory Addons
+include::inventory-addons:partial$nav.adoc[]

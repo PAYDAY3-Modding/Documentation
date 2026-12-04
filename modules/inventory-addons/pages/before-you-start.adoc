@@ -1,0 +1,49 @@
+= Before You Start
+
+Requirements to know before continuing with creating addon items.
+
+* The PAYDAY 3 modkit with CrimeFactory. See xref:getting-started:index.adoc[Getting Started].
+* PDML installed in the game. See xref:pdml:index.adoc[PDML].
+* Knowledge on how to package a basic mod into the game.
+
+== Custom items touch your save
+
+PDML adds save slots for certain items. These items are:
+
+* Primary Weapon
+* Secondary Weapon
+* Overkill Weapon
+* Suit
+* Gloves
+* Masks
+* Armor
+
+These items stay in your save, meaning if you uninstall the mod, these will stay in your save for when you re-install.
+
+Last equipped modifications also stay and will be re-loaded as long as they are loaded into the game.
+
+== Standard items are re-registered every launch
+
+Every other type of item type that doesn't affect your save gets re-initialized on launch after the game has "checked" your loadout.
+
+This check takes any unknown asset in your loadout and nullifies it before sending it back to the player to ensure there is no crashes due to unrecognized items attempting to be loaded. Due to this, all custom modification get wiped every time you launch the game.
+
+PDML upon every modification to your current loadout, will create a local save game under `PDML_INV_LastLoadout`. This save game is used upon entering the main menu to re-add all custom modifications that get lost from the "check".
+
+This means if you uninstall the addon and launch the game, the modifications get lost and will not be recoverable the next time you launch the game with the addon installed again due to them being lost from `PDML_INV_LastLoadout`.
+
+== Keep GUIDs and SKUs stable
+
+Every item has a GUID and a SKU. The game's save refers to items by these values.
+
+* Do not change an item's GUID or SKU after you have released the mod.
+* Do not reuse a GUID or SKU between two items, or copy them from a stock item.
+
+Changing these values can result in losing previous versions of these items that you had in your save.
+
+== Start from a template
+
+The easiest way to make a new item is to use the current `CrimeFactory` templates made, one for each item type, and change it based on what you need.
+
+See xref:register-item[Registering an Item] for how to start creating addon items.
+
