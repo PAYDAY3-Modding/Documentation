@@ -1,0 +1,1 @@
+npm run build && open ./build/site/index.html
