@@ -30,7 +30,7 @@ After you have finished placing everything, navigate to the Level Blueprint and 
 == The simple way (One Favour only)
 This way only allows for one favour, but it might explain more how the favour system works.
 
-image::favor_singlefavorbp.png[Unreal Engine Blueprint showing the functionality of spawning a favour on heist start, width=800]
+image::favor_onefavorbp.png[Unreal Engine Blueprint showing the functionality of spawning a favour on heist start, width=800]
 
 
 In this BP we can see that every favour is based on the `Make Literal Gameplay Tag` Node to then choose a favour under the `Preplanning.Uni` Gameplay Tags. Afterwards we drag it into a `Has Preplanning Tag` Node which then goes into a. `NOT` Node to reverse the boolean. Putting that into a `Branch` Node we can then reference our corresponding `SBZDestroyGroup` and call the function `Destroy Actors`.

@@ -1,1 +1,1 @@
-npm run build && start .\build\site\index.html
+npm run build && open ./build/site/index.html
