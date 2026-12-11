@@ -14,9 +14,9 @@ To add favour support to your custom heist you'll need a few different Actors:
 Drag the BPs from the Content Browser into the Level.
 
 [NOTE]
-===
+====
 You should always rename the `SBZDestroyGroup` to which Favor they belong, so they could be named something like: `SBZDestroyGroup_MedicBag`. This is completely optional and only helps you find them quicker.
-===
+====
 
 Every `SBZDestroyGroup` should reference their corresponding placed Actor
 
