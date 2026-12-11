@@ -41,7 +41,7 @@ Civilian traffic requires a correctly setup traffic manager and spline.
 First responder vehicles require a correctly setup traffic manager data asset and spline with `Spline Type Flags` set to "None" and `Vehicle Type Flags` set to "First Responder" for them to work.
 [WARNING]
 ====
-Game will get stuck in then first responder state if its unable to spawn the first responders.
+Game will get stuck in the first responder state if its unable to spawn the first responders.
 ====
 
 SWAT vans can be spawned either by the `Spawn and Drive Swat Van` node or `Vehicle Spawn Settings` in the `SBZWorld` settings.
