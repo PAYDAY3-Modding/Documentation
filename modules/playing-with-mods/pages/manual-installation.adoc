@@ -117,10 +117,17 @@ If the mod is missing from the Mod Manager, close the game, check that its `.upl
 
 == Older loose PAK mods
 
-Loose PAK installations are being phased out in favour of PDML. Use this method only for a download distributed as a loose PAK mod; moving a PAK file into `PAYDAY3/Mods/` does not turn it into a PDML mod.
+Loose PAK installations are being phased out in favour of PDML. Use this method only for a download distributed as a loose PAK mod; moving a PAK file directly into `PAYDAY3/Mods/` does not turn it into a PDML mod.
 
 Follow the author's instructions, usually copying the `.pak` file and any matching `.utoc` and `.ucas` files into `PAYDAY3/Content/Paks/~mods/`. Keep matching files together. PAYDAY 3 on UE5 loads these directly without a PAK unlocker or extra launch option.
 
 To remove a loose PAK mod, close the game and remove its files from `~mods`. When switching to a PDML release of the same mod, remove the old loose PAK version first.
+
+If you want to have both PDML mods and PAK mods be in 'PAYDAY3/Mods/', install https://modworkshop.net/mod/59955[LegacyMod Loader] and follow https://docs.google.com/document/d/1GSeiMtkC5gOhrI3cCEHgVk_7KnU6oqzl3Bkb07Oaf9w/edit?usp=sharing[the guide on how to install the mod and correctly use it].
+
+[IMPORTANT]
+====
+LegacyMod Loader will only work if you follow the guide, as not following the guide might result in certain mods not working or the game crashing on startup.
+====
 
 Prefer managing your downloads in one place? See xref:mod-organizer-2.adoc[Installing with Mod Organizer 2].
