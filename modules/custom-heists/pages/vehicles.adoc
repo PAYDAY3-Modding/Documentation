@@ -52,5 +52,5 @@ Escort vehicles work very similarly to normal vehicles, requiring only `Set Esco
 `Append Escape Van Route` can also be used to modify the route (e.g opening the gate or placing down all the boards on road rage)
 [IMPORTANT]
 ====
-Do not use 'Set and Drive' nodes, as they will cause escort vehicles will drive off instead of escorting.
+Do not use 'Set and Drive' nodes, as they will cause escort vehicles to drive off instead of escorting.
 ====
