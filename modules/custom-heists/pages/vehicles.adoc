@@ -27,23 +27,30 @@ Escape vehicles can open and close their doors via `Door states per type`, where
 === Traffic
 
 * `SBZTrafficVolume` is used to stop traffic.
-** A `PD3TrafficLightBase` is used for traffic lights (no way??) and requires atleast 2 elements in its array otherwise it wont work.
-* In `SBZWorld` settings, the traffic manager data asset controls which blueprints spawn in the heist, and how many. See xref:world-settings.adoc[World Settings].
-* Use `SBZTrafficSpline`, not `SBZSpline`, to control the movement of cars and helicopters. Each vehicle has a `Set and Drive *` that controls how that pawn moves.
+** `PD3TrafficLightBase` is used for traffic lights and requires minimum 2 elements in its array, otherwise it won't work.
+* In the `SBZWorld` settings, the traffic manager data asset controls which blueprints spawn in the heist, and how many get spawned. See xref:world-settings.adoc[World Settings] for more information.
+* `SBZTrafficSpline` is used to control the movement of cars and helicopters. Each vehicle has a `Set and Drive *` that controls how that pawn moves.
 
-For civilian traffic you require a correctly setup traffic manager and spline
-
+[IMPORTANT]
+====
+Civilian traffic requires a correctly setup traffic manager and spline.
+====
 
 === Assault vehicles
 
-First responders require a correctly setup traffic manager data asset and spline with `Spline Type Flags` set to "None" and `Vehicle Type Flags` set to "First Responder"
+First responder vehicles require a correctly setup traffic manager data asset and spline with `Spline Type Flags` set to "None" and `Vehicle Type Flags` set to "First Responder" for them to work.
 [WARNING]
 ====
-Game will lock up in first responder state if its unable to spawn the first responders
+Game will get stuck in the first responder state if its unable to spawn the first responders.
 ====
 
-Swat vans can be spawned either by the `Spawn and Drive Swat Van` node or `Vehicle Spawn Settings` in `SBZWorld` settings
+SWAT vans can be spawned either by the `Spawn and Drive Swat Van` node or `Vehicle Spawn Settings` in the `SBZWorld` settings.
 
 === Escort vehicles
 
-Escort vehicles work very similarly to normal vehicles requiring only `Set Escort Mode Enabled` to be used and setting a route to take by using `Set Escape Van` and `Set Escape Van Route` on the vehicle (DO NOT USE SET AND DRIVE NODES OTHERWISE IT WILL JUST DRIVE OFF INSTEAD OF BEING AN ESCORT). `Append Escape Van Route` can also be used to modify the route (e.g opening the gate or placing down all the boards on road rage)
+Escort vehicles work very similarly to normal vehicles, requiring only `Set Escort Mode Enabled` to be used and setting a route to take by using `Set Escape Van` and `Set Escape Van Route` on the vehicle. 
+`Append Escape Van Route` can also be used to modify the route (e.g opening the gate or placing down all the boards on road rage)
+[IMPORTANT]
+====
+Do not use 'Set and Drive' nodes, as they will cause escort vehicles to drive off instead of escorting.
+====
