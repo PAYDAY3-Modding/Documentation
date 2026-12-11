@@ -1,10 +1,46 @@
 = Favours
 
-Favour authoring for custom heists is not currently supported.
-
-A complete workflow has not yet been established. The registration and data requirements still need to be validated in-game.
-
 [NOTE]
 ====
-This page will be expanded once those requirements have been validated.
+As of now (11th of December 2026) you can only add the basic Favours (Ammo Bag, Armour Bag, Medic Bag, Zipline Bag), once this changes this page will be adjusted
 ====
+
+To add favour support to your custom heist you'll need a few different Actors:
+- `BP_Level_DoctorBag_C` -> Medic Bag Preplaced
+- `BP_Level_ArmorBag_C` -> Armor Bag Preplaced
+- `BP_Level_AmmoBag_C` -> Ammo Bag Preplaced
+- `SBZDestroyGroup` for every Favour
+
+Drag the BPs from the Content Browser into the Level.
+
+[NOTE]
+===
+You should always rename the `SBZDestroyGroup` to which Favor they belong, so they could be named something like: `SBZDestroyGroup_MedicBag`. This is completely optional and only helps you find them quicker.
+===
+
+Every `SBZDestroyGroup` should reference their corresponding placed Actor
+
+image::favor_detailspanel.png[Image showing the Details Panel and an SBZDestroyGroup referencing an Ammo Bag, width=800]
+
+
+
+After you have finished placing everything, navigate to the Level Blueprint and override the `OnPreplanningAssetsTagsApplied`. From there you'll want to connect it to a `Switch Has Authority` Node and now, depending on your setup, you can either connect that switch to a `Sequence` Node, or a `Branch` Node. This is dependent on your descision if you want to only have one favour or multiple work.
+
+
+== The simple way (One Favour only)
+This way only allows for one favour, but it might explain more how the favour system works.
+
+image::favor_singlefavorbp.png[Unreal Engine Blueprint showing the functionality of spawning a favour on heist start, width=800]
+
+
+In this BP we can see that every favour is based on the `Make Literal Gameplay Tag` Node to then choose a favour under the `Preplanning.Uni` Gameplay Tags. Afterwards we drag it into a `Has Preplanning Tag` Node which then goes into a. `NOT` Node to reverse the boolean. Putting that into a `Branch` Node we can then reference our corresponding `SBZDestroyGroup` and call the function `Destroy Actors`.
+
+
+
+== The slightly more complicated way (allows for multiple favours)
+This way allows for multiple favours to be able to be used, but it is slightly more complicated.
+
+image::favor_multifavorbp.png[The changed BP from the first one to allow more than one favor to work, width=800]
+
+This BP adds a `Sequence` Node right after the `Switch Has Authority` Node to run through all of the Preplanning Tags check. The core concept of creating the Gameplay Tag, dragging that into the `Has Preplanning Tag` Node and then reversing the boolean is all the same. The only difference is that you'll have the other `SBZDestroyGroups` in different `Branch` Nodes.
+
