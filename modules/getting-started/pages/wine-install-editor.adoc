@@ -2,9 +2,9 @@
 :page-social-image: /payday3-modding/getting-started/_images/installer-navigation.png
 :page-social-image-alt: The custom PAYDAY 3 Editor installer.
 
-== Install Github CLI
+== Install Github CLI (for windows/wine)
 
-Download the Windows MSI installer version for https://cli.github.com/[Github CLI]
+Download the Windows MSI installer version for https://cli.github.com/[Github CLI^]
 
 Install it into wine with (replacing `<.msi FILE>` with the downloaded file):
 
@@ -14,6 +14,11 @@ wine <.msi FILE>
 ----
 
 Go through the installer as usual.
+
+[IMPORTANT]
+====
+Do not install Linux's version of Github CLI.
+====
 
 == The Custom Editor
 

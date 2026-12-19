@@ -83,13 +83,19 @@ Close/exit that terminal.
 
 In your Distro's terminal, launch Wwise Launcher with the following command:
 
-``` { .sh .copy }
+[,sh]
+----
 wine 'C:\Audiokinetic\Wwise Launcher.exe'
-```
+----
 
 Once opened, top right there's a "Sign in" button. Clicking on it should open your default web browser.
 
 If you see a window pop-up that says something similar to "The program reg.exe has encountered a serious problem", you can just close that window and not worry about it.
+
+[WARNING]
+====
+The process may not work with Chromium based web browsers.
+====
 
 Sign in as usual.
 
@@ -106,11 +112,6 @@ With Firefox, go to the `Console` tab. There should be a "Prevented navigation t
 image::WineWwiseURL.png[width=800]
 
 That `"ak-launcher://signIn?code= "` URL is `<YOUR URL>`
-
-[WARNING]
-====
-The process may not work with Chromium based web browsers.
-====
 
 '''
 

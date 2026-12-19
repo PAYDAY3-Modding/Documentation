@@ -6,7 +6,7 @@ In these guides, `<ModkitRoot>` means the folder containing `PAYDAY3.uproject`.
 
 == Install Git (for windows/wine)
 
-Install the https://git-scm.com/install/windows[Windows version of Git] into your WinePrefix (replacing the `<.exe FILE>` with the downloaded file):
+Install the https://git-scm.com/install/windows[Windows version of Git^] into your WinePrefix (replacing the `<.exe FILE>` with the downloaded file):
 
 [,sh]
 ----
@@ -38,7 +38,6 @@ Clone::
 [IMPORTANT]
 ====
 Do not use Linux's version of Git, you need to install the https://git-scm.com/install/windows[Windows version of Git] into your WinePrefix.
-
 ====
 
 . Clone the repository to the wine's root `C:\` drive.
@@ -108,6 +107,11 @@ Clone::
 --
 [,sh]
 ----
+mkdir -p $HOME/.wine/drive_c/PD3-Modkit/Plugins/Wwise/ThirdParty
+----
+
+[,sh]
+----
 cp -r $HOME/.wine/drive_c/Audiokinetic/Wwise2023.1.15.8789/SDK/include $HOME/.wine/drive_c/PD3-Modkit/Plugins/Wwise/ThirdParty/include
 ----
 
@@ -125,6 +129,11 @@ cp -r $HOME/.wine/drive_c/Audiokinetic/Wwise2023.1.15.8789/SDK/x64_vc170 $HOME/.
 Download Zip::
 +
 --
+[,sh]
+----
+mkdir -p $HOME/.wine/drive_c/PD3-Modkit/Plugins/Wwise/ThirdParty
+----
+
 [,sh]
 ----
 cp -r $HOME/.wine/drive_c/Audiokinetic/Wwise2023.1.15.8789/SDK/include $HOME/.wine/drive_c/PD3-Modkit-main/Plugins/Wwise/ThirdParty/include
