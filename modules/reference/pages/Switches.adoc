@@ -1468,6 +1468,15 @@ To learn how to use this for creating a Heist Track, see Music & Soundtracks und
 |===
 |Switch Names | Info 
 
+|mainmenu
+|Plays the Default Version of the menu theme on the main menu
+
+|searching
+|Plays a version of the menu theme when entering the play menu
+
+|loadout
+|Plays a version of the menu theme when on the lobby screen
+
 |anticipation
 |Music to play during the Anticipation phase of the current session.
 
@@ -1496,6 +1505,26 @@ To learn how to use this for creating a Heist Track, see Music & Soundtracks und
 |Music to play during the Suspense 5 phase of the current session.
 
 |===
+
+== music_switch_special
+
+This switch group is used to signify what type of music to play depending on special situations.
+
+To learn how to use this for creating a Heist Track, see Music & Soundtracks under Audio Modding.
+
+[cols="1,1"]
+|===
+|Switch Names | Info 
+
+|doubletime
+|Plays a version of the music when doubletime is activated (I.E opening the vault in Feeding Frenzy)
+
+|helicopter
+|Plays a version of the music when a Boss Helicopter is spawned (I.E The Turret Copter in Bridge the Gap)
+
+|===
+
+
 
 == player_comment
 
