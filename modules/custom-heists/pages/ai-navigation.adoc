@@ -1,6 +1,6 @@
 = AI & Navigation
 
-Navigation in PAYDAY 3 has three parts:
+Navigation in PAYDAY 3 has four parts:
 
 [cols="1,3"]
 |===
@@ -14,6 +14,9 @@ Navigation in PAYDAY 3 has three parts:
 
 |`SBZRoomConnectorVolumes`
 |Connects the rooms together.
+
+|`SBZDespawnVolue`
+|Tells the AI where to go to despawn.
 |===
 
 == Navigation generation
@@ -69,4 +72,15 @@ image::Cookie_BPCoverPointExample.png[Image showing BP_CoverPoint's spread aroun
 ====
 The `Techie` uses the BPs to calculate her camping spot, so keep that in mind.
 ====
+
+== SBZDespawnVolume
+
+The `SBZDespawnVolume` is a volume that tells the AI where to go to despawn. For Civilians this means where they flee to, for Cops it tells them where they should retreat to.
+
+For the `SBZDespawnVolume`to work, you need to reference it in the `World Settings` under the `Despawn Room Connection` Array, where you tell the Engine which Despawn Volume is connected to which Room.
+
+image::ai_despawnvolumearray.png[Image showing the Array within the world settings, width=800]
+
+
+image::ai_despawnvolumeinlevel.png[Image showing the Volume in the level, width=800]
 

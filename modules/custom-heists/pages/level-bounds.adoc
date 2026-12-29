@@ -8,6 +8,11 @@ For this effect, two entities are needed: a `BP_Prototype_LevelBoundsTrigger_C`,
 
 image::BlockingVolume-LVLBounds-Showcase.png[Image showing the 2 entities that are needed, width=800]
 
+[NOTE]
+====
+The `BP_Prototype_LevelBoundsTrigger_C` is located under: `/All/Game/Prototype/Blueprints/Others`
+====
+
 == Setup
 
 First up, position the `BP_Prototype_LevelBoundsTrigger_C` where you want the *visual* barrier to be, be aware that you can still walk through this area without being stopped,
