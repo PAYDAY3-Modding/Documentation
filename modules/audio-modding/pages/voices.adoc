@@ -7,4 +7,6 @@ This page is a placeholder for a future documentation pass.
 The workflow will be documented after it has been validated with the current PAYDAY 3 modkit and Wwise integration.
 ====
 
-This page will document the validated workflow for creating and replacing voice content.
+Voices are SFX that play within the world (if desired) from NPCs or emitters.
+
+To create a proper Voice
