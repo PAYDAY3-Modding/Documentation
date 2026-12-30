@@ -1,0 +1,123 @@
+= Localisation in Mods
+:description: Use String Tables to translate your PAYDAY 3 mod and include the translations when you Forge with CrimeFactory.
+
+A String Table lets you reuse a line of text throughout your mod and translate it once.
+
+Choose the text you want to translate in your existing CrimeFactory mod.
+
+== Before you start
+
+* In the Content Browser, locate your mod's Content folder and `PAL_<ModName>`.
+* Have a PO editor such as https://poedit.net/[Poedit], or a text editor that saves files as UTF-8.
+
+CrimeFactory uses English as the source language. You can gather the text and compile translations from CrimeFactory without setting up a project in the Unreal Localization Dashboard.
+
+== Create a String Table
+
+. Open your mod's Content folder in the Content Browser.
+. Right-click an empty space and choose *Miscellaneous* > *String Table*.
++
+image::localisation-create-table.png[String Table under Miscellaneous in the Content Browser, width=640]
+
+. Give the table a descriptive name and open it.
+. Enter a unique *Key* and your desired *Source String*.
+. Click *Add* and save the table.
++
+image::localisation-string-table.png[String Table editor showing the Key and Source String fields and the Add button, width=564]
+
+The key identifies the line. If you change the wording later, edit the source string and keep the key so that existing references still work.
+
+== Use the entry in your mod
+
+. Open the asset containing the *Text* property you want to translate.
+. In the *Details* panel, open the dropdown beside the text value.
+. Select your String Table and choose the key you created. Your source string should appear in the field.
++
+image::localisation-text-property.png[Selected String Table and key under Referenced Text in the Details panel, width=575]
+
+. Save the asset. To include the table in the cook, add it to *Explicit Assets* on your mod's xref:crimefactory:pal.adoc[Primary Asset Label] and save the label.
+
+[TIP]
+====
+If you set the text in a Blueprint, use *Text From String Table* and pass the result to the widget as *Text*. Typing the source string directly into the widget leaves it disconnected from the table.
+====
+
+== Generate the translation files
+
+. Open CrimeFactory and right-click your mod.
+. Select *Localize String Tables*.
++
+image::localisation-mod-menu.png[Localize String Tables in the mod card context menu, width=595]
+
+. In the *language code field*, enter the codes for the languages you want to include, separated by commas. New mods start with English (`en`). If you have already saved languages for this mod, CrimeFactory shows those codes instead.
++
+image::localisation-languages.png[Language code field in a mod with English and German already selected, width=346]
++
+The codes below match the folder names in `PAYDAY3/Content/Localization/Game/` in FModel.
++
+[cols="2,1",options="header"]
+|===
+|PAYDAY 3 language |Unreal Engine culture code
+
+|English |`en`
+|German |`de-DE`
+|French |`fr-FR`
+|Italian |`it-IT`
+|Korean |`ko-KR`
+|Spanish (Spain) |`es-ES`
+|Simplified Chinese |`zh-Hans`
+|Traditional Chinese |`zh-Hant`
+|Russian |`ru-RU`
+|Japanese |`ja-JP`
+|Polish |`pl-PL`
+|Turkish |`tr-TR`
+|Portuguese (Brazil) |`pt-BR`
+|Spanish (Latin America) |`es-419`
+|===
+
+. Press *Enter*. CrimeFactory gathers the saved String Tables in your mod and opens the translation folder.
+
+Each language has its own folder named after its language code.
+
+== Translate the text
+
+. Open the folder for the language you want to translate into.
+. Open the `.po` file in Poedit or a UTF-8 text editor.
+. Find your source string and enter its translation.
++
+image::localisation-translation.png[PO file in Visual Studio Code with the translation highlighted beside msgstr, width=999]
+
+. Save the file.
+
+[IMPORTANT]
+====
+If you use a text editor, find the source string in `msgid` and enter the translation between the quotation marks in `msgstr`. Leave `msgctxt` and `msgid` as generated and keep any placeholders in your translation. If you leave a translation empty, the game uses the English source.
+====
+
+== Forge your mod
+
+Once you have set up the String Table and saved your translations, CrimeFactory automatically compiles and includes the localisation files when you xref:crimefactory:packaging.adoc[Forge your mod].
+
+== Update translations
+
+* *Changed a translation?* Save the `.po` file and Forge again. Forge reads your translations without rewriting the PO files.
+* *Added a key or changed the English wording?* Save the String Table, run *Localize String Tables* again and review the new or changed entries before you Forge.
+* *Adding a language?* Keep the existing codes in the *language code field* and append the new one. Translate the PO file in the new language folder.
+
+CrimeFactory backs up existing PO files before refreshing them. You can find the previous copies in `Saved/CrimeFactory/Localization/<ModName>/Backups/` in the modkit project.
+
+== Troubleshooting
+
+.The text stays in English
+[%collapsible]
+====
+Check that the text property still points to the correct table and key. Open the PO file for the selected language and check that the translation is saved. In the *Output Log*, search for `Localization for` and check that the Forge lists your language code. If the language is missing, run *Localize String Tables* again with that code included.
+
+Make sure you installed the latest complete mod folder and restarted the game after changing the language.
+====
+
+.CrimeFactory cannot find any entries
+[%collapsible]
+====
+Check that the String Table is inside your mod's Content folder, contains at least one non-empty source string and has been saved. This action gathers String Tables. Text typed directly into a text field will not appear in the PO file.
+====
