@@ -5,6 +5,7 @@
 ***** xref:crimefactory:creating-templates.adoc[Creating Templates]
 **** xref:crimefactory:mod-information.adoc[Mod Information & Configuration]
 **** xref:crimefactory:pal.adoc[PAL & Explicit Assets]
+**** xref:creating-mods:localisation.adoc[Localisation in Mods]
 **** xref:crimefactory:validation.adoc[Validation]
 **** xref:crimefactory:packaging.adoc[Forge]
 **** xref:crimefactory:import-legacy.adoc[Import Legacy Mods]
