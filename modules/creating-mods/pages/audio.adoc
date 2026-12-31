@@ -1,4 +1,4 @@
-= Audio
+= Wwise Creation Workflow
 
 [NOTE]
 ====
@@ -6,3 +6,33 @@ This page is scaffolded for the next documentation pass.
 ====
 
 This section will document the validated PAYDAY 3 modkit workflow for audio.
+
+== Create the Wwise audio
+
+Within your Wwise Project, create the audio with their own event (or replicate a event and its file path from PAYDAY 3) and create what is desired with the documentaion provided from both this and from the AudioKinetic documentation.
+
+== Generating SoundBanks and Converting Audio
+
+When you are done with your audio creations and finished setting up your events, you will need to generate the SoundBanks data so your work can be up-to-date and be reflected in your Wwise Browser in your Modkit.
+
+To do this, Hit Shift + B in your wwise project or bring up the Soundbank Generator to create the relevant data to be exported and forged with your modkit via the Generate Selected/All button located in the window.
+
+image::Wwise-Soundbank-generation.png[Soundbank Generation Window loacted in Wwise Project Program]
+
+== Including Events in modkit
+
+Once finished, head over to your Unreal Engine Project and find your event(s) or folder containing your events located in the Wwise Browser window in your Unreal Engine Modkit.
+
+Once located, click and drag the contents in the same location in your modkit's content browser as it appears in the Wwise Browser.
+
+
+== Replacing Vanilla Audio Events
+
+If the audio you are making is to replace a base game Wwise event with your own, you must uncook the Wwise Event in your modkit and reconcile the asset. This will update the uncooked event with your event replacement.
+
+== Assign Events to the Mod's PAL
+Once the assets are in your Wwise Project, assign them to your Mod's PAL so it may be packaged with your mod. If left unassigned, it will not be included.
+
+== Extract Mod Contents
+
+When the mod is forged, simply grab the mod from your Archived Plugins folder and insert the mod for testing.

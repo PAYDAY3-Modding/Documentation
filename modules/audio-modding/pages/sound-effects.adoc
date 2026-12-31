@@ -1,10 +1,84 @@
 = Sound Effects
 
-[NOTE]
-====
-This page is a placeholder for a future documentation pass.
+When it comes to SFX (Sound Effects), the approach is dependent on if the SFX is a Inworld SFX (I.E a gunfire emitting or a glass shattering) or if it's for the User Interface.
 
-The workflow will be documented after it has been validated with the current PAYDAY 3 modkit and Wwise integration.
-====
+Both require different approaches based on the user's own implementation.
 
-This page will document the validated workflow for creating and replacing sound effects.
+For this section, a basic guide of how to create both will be detailed.
+
+
+== Sound Effects
+
+For In-world Audio and UI Audio, various methods are used dependent on the audio type.
+
+Guns for example are a mix of different implementations stacked into one core Switch Container while others might be just one audio file that gets called to be played. Everything is dependent on what type of system the devs and/or the Modkit user wishes to achieve.
+
+For this though, this will cover how SFX are done at it's core basic fundamentals.
+
+=== Actor-Mixer Hierachy
+
+Audio and SFX (Everything that isn't the music switch system) is usually handled via the Actor-Mixer Hierachy system located in the Audio tab.
+
+image::Actor-Mixer-Hierarchy.png[Overview of Actor Mixer]
+
+For a simple audio creation, right click on either the Default Work Unit or on a new Child Work Unit and either import your SFX audio on to it via the Audio Import Window (Shift+I) or via Drag and Drop.
+
+=== Attaching The Bus
+
+For Most SFX, they are related to the SFX Bus which hold may many possible children busses for your audio to connect to. For a simple emitter sfx thats played in the world, Connect your audio to the Emitters Bus located under SFX/Environment. (If you dont have this already, create one via referencing the screenshot below or via the Audio Bus Reference Page)
+
+image::Emitters-Bus-Example.png[Emitters Bus Hiearchy example]
+
+If you are using a UI Audio Effect, it might be better to associate the audio to the UI Bus or to the Hud bus (or its relevant children) as depicted below.
+
+image::Hud-bus-example.png[HUD and ui bus examples]
+
+Once done, go to your audio segment and/or container and attach the bus via the Container Properties Window in the Output Bus Section.
+
+
+=== Applying Attenuation (For In World SFX)
+
+If you audio is not being played in a location in world or chosen to be played in the heister's ears, skip this portion.
+
+As this is audio to be played in the game's environment, this needs to be treated as a 3D audio source and must be given the basic properties to be handled as one.
+
+Attenuation in this case is how audio is handled across distances in PD3. No attenuation means the audio is played at its maximum no matter the distance. This is not desired unless the event you are making/replacing is to be done as such.
+
+For the purposes of this guide though, we will follow how to set up a basic attenuation.
+
+With your Container or Audio Property window open, head to the positioning tab.
+
+image::positioning-tab-redirect.png[Picture showing user where positioning tab is on the container properties window]
+
+Within this tab are various options for the user to setup and or utilize according to whatever suits your audio needs.
+
+For a basic implementation though, copy the settings below in the screenshot provided.
+
+image::Positioning-settings-basic-implementation.png[Basic Positioning settings that can be tuned and improved on if user desired]
+
+Enabling Listerner Relative Routing allows us to assign simple values and positioning settings for our chosen audio.
+
+3D Spatialization at Positioning + Orientation allows the audio to be heard in different channels dependent on both position (distance) of the audio and where the camera is facing relative from the emitted source.
+
+Attenuation is what allows us to dictate how our audio is handled dependent on various parameters if desired. However, at its core, its used to assign how far our audio should be heard.
+
+Diffraction and Transmission enabled allows the audio to be modified based by the world/level obstruction values for example.
+
+Within the attenuation area, click the selected custom attenuation (or make your own attenuation set if multiple audios will use the same settings) open via the window icon
+
+image::Attenuation-Settings-PopUp.png[Button to pop open attenuation specific settings]
+
+image::Attenuation-Window.png[Picture of Attenuation Settings Window]
+
+By default, your max distance will be 100 if not set up before hand and your cone attenuation will be disabled.
+
+First, change the max distance from 100 to whatever distance for how far you want your audio to be heard. If you want references, view vanilla event assets in fmodel to gauge a similar audio event attenuation distance and base it off that. As a option.
+
+After, enable cone use so theres some basic audio steering based on orientation.
+
+It should be abit something to the following below.
+
+image::Attenuation-Basic-Usage-Example.png[Example picture of user defined attenuation settings.]
+
+After that, connect your event, test via transport to make sure it is to your liking and presto! You are done!
+
