@@ -42,7 +42,7 @@ In the Audiokinetic Launcher:
 . Open the *Wwise* page.
 . Choose *Install New Version*.
 . Select the Wwise 2023.1.15 release that matches the modkit integration.
-. Make sure the Wwise SDK and Windows x64 platform files are installed.
+. Make sure both the Wwise SDK and Microsoft Platform Options available are checked on before installation.
 . Complete the installation.
 
 The modkit integration is based on:
