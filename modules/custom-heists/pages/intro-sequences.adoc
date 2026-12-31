@@ -23,7 +23,7 @@ https://www.youtube.com/watch?v=F_MLP3XvCQI[Watch the video on YouTube].
 
 == Master sequence and level setup
 
-Start by creating a master sequence, which holds all of your cinematic shots. For easier management, it is recommended to create a new empty level that is streamed into the main custom heist level.
+Start by creating a `Level Sequence with Shots` (otherwise referred to as a `Master Sequence`), which holds all of your cinematic shots. For easier management, it is recommended to create a new empty level that is streamed into the main custom heist level.
 
 . Set the world settings Game Mode of the empty level to `BP_HeistGameMode`.
 . Open the level blueprint and open the Class Settings tab.
